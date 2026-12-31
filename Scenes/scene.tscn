@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://btlkt74orcgvs"]
+
+[ext_resource type="Texture2D" uid="uid://bpfsto07siu5i" path="res://Sprites/icon.svg" id="1_p6gg1"]
+[ext_resource type="PackedScene" uid="uid://csnp2sqyscc50" path="res://Scenes/player.tscn" id="2_lrus4"]
+[ext_resource type="PackedScene" uid="uid://c4n1vsndtm5xw" path="res://Scenes/patty_bin.tscn" id="3_lrus4"]
+[ext_resource type="PackedScene" uid="uid://bqduura4nph75" path="res://Scenes/buns_bin.tscn" id="4_8t5iv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxogm"]
+size = Vector2(2207, 60)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(55.5, 620)
+shape = SubResource("RectangleShape2D_nxogm")
+
+[node name="Icon" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(54.5, 620)
+scale = Vector2(17.242188, 0.46875)
+texture = ExtResource("1_p6gg1")
+
+[node name="Patty Bin" parent="." instance=ExtResource("3_lrus4")]
+position = Vector2(-574, 526)
+
+[node name="buns_bin" parent="." instance=ExtResource("4_8t5iv")]
+position = Vector2(-444, 527)
+
+[node name="Player" parent="." instance=ExtResource("2_lrus4")]
+position = Vector2(-753, 456)

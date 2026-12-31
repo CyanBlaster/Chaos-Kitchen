@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4n1vsndtm5xw"]
+
+[ext_resource type="Texture2D" uid="uid://bpfsto07siu5i" path="res://Sprites/icon.svg" id="1_kvh8t"]
+[ext_resource type="Script" uid="uid://dyx7xyjv6ioek" path="res://Scripts/patty_bin.gd" id="1_x55pv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u7vck"]
+size = Vector2(129, 126)
+
+[node name="Patty Bin" type="Node2D" node_paths=PackedStringArray("label")]
+script = ExtResource("1_x55pv")
+label = NodePath("Label")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_u7vck")
+
+[node name="Icon" type="Sprite2D" parent="."]
+texture = ExtResource("1_kvh8t")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -52.0
+offset_top = -119.0
+offset_right = 52.0
+offset_bottom = -70.0
+text = "Press E to get
+Patty"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -1,0 +1,105 @@
+[gd_scene load_steps=9 format=3 uid="uid://csnp2sqyscc50"]
+
+[ext_resource type="Texture2D" uid="uid://bnvkof2bky6ip" path="res://Sprites/zero_z1standardframes.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://cesq0u1dxjnni" path="res://Scripts/player.gd" id="1_onrkg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sh265"]
+radius = 62.0
+height = 144.0
+
+[sub_resource type="Animation" id="Animation_4flbx"]
+resource_name = "Idle"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(192.21542, 3.4474106, 38.253616, 41.98568), Rect2(235.77208, 3.4474106, 36.62703, 41.98568), Rect2(280.38617, 3.4474106, 36.24109, 41.98568), Rect2(326.7114, 3.4474106, 36.04831, 41.98568), Rect2(368.83228, 3.4474106, 38.168823, 41.98568), Rect2(410.7276, 3.4474106, 36.387573, 41.98568)]
+}
+
+[sub_resource type="Animation" id="Animation_onrkg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(192.21542, 3.4474106, 38.253616, 41.98568)]
+}
+
+[sub_resource type="Animation" id="Animation_cvnsp"]
+resource_name = "Walk"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(96.69762, 53.0922, 32.842163, 40.15309), Rect2(137.45251, 53.0922, 31.863113, 40.15309), Rect2(176.96739, 53.0922, 37.51973, 40.15309), Rect2(221.80823, 53.0922, 39.71106, 40.15309), Rect2(268.553, 53.0922, 32.65561, 40.15309), Rect2(308.85675, 53.0922, 25.831451, 40.15309), Rect2(343.07516, 53.0922, 29.792084, 40.15309), Rect2(379.04395, 53.0922, 34.98816, 40.15309), Rect2(421.80823, 53.0922, 35.85562, 40.15309), Rect2(465.7554, 53.0922, 39.684143, 40.15309), Rect2(514.7392, 53.0922, 33.503845, 40.15309)]
+}
+
+[sub_resource type="Animation" id="Animation_6t5aa"]
+resource_name = "Jump"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(127.3195, 101.58413, 32.81906, 47.047935), Rect2(161.05624, 101.58413, 31.073166, 47.047935), Rect2(194.1903, 101.58413, 32.07863, 47.047935), Rect2(231.7074, 101.58413, 32.442505, 47.047935)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i3pqv"]
+_data = {
+&"Idle": SubResource("Animation_4flbx"),
+&"Jump": SubResource("Animation_6t5aa"),
+&"RESET": SubResource("Animation_onrkg"),
+&"Walk": SubResource("Animation_cvnsp")
+}
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("animation", "sprite")]
+script = ExtResource("1_onrkg")
+animation = NodePath("Normal Animations")
+sprite = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3, -6)
+shape = SubResource("CapsuleShape2D_sh265")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, -1)
+scale = Vector2(4.105263, 4.105263)
+texture = ExtResource("1_4flbx")
+region_enabled = true
+region_rect = Rect2(192.21542, 3.4474106, 38.253616, 41.98568)
+
+[node name="Normal Animations" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_i3pqv")
+}
+
+[node name="Fighting Animations" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Normal Animations")
