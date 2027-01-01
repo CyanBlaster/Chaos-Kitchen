@@ -1,9 +1,9 @@
-[gd_scene load_steps=19 format=3 uid="uid://csnp2sqyscc50"]
+[gd_scene load_steps=22 format=3 uid="uid://csnp2sqyscc50"]
 
 [ext_resource type="Texture2D" uid="uid://bnvkof2bky6ip" path="res://Sprites/zero_z1standardframes.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://cesq0u1dxjnni" path="res://Scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://b82hgagrvgk1k" path="res://Sprites/pans.png" id="3_3smsa"]
 [ext_resource type="Texture2D" uid="uid://caljett0ddy55" path="res://Sprites/mmz4_overheadweapons.png" id="3_6t5aa"]
-[ext_resource type="Texture2D" uid="uid://dtapchut4vx3q" path="res://Sprites/pan.png" id="3_vgqql"]
 [ext_resource type="Texture2D" uid="uid://bh8e7mif4ulmj" path="res://Sprites/Patty.png" id="5_3smsa"]
 [ext_resource type="Texture2D" uid="uid://p1vlt1bh5aok" path="res://Sprites/Bun 2.png" id="6_8erm5"]
 [ext_resource type="Texture2D" uid="uid://2n3h76kb2opt" path="res://Sprites/Bun 1.png" id="7_f1ek2"]
@@ -119,6 +119,90 @@ _data = {
 &"Swing": SubResource("Animation_vgqql")
 }
 
+[sub_resource type="Animation" id="Animation_8erm5"]
+resource_name = "pan"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pan:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 16.22847, 23.412449), Rect2(0, 0, 16.22847, 23.412449), Rect2(19.03244, 0, 17.192158, 23.412449), Rect2(37.85914, 0, 25.834435, 23.412449), Rect2(-0.21154404, 36.823753, 26.815483, 9.483528)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pan:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-83, 14.999998), Vector2(-83, 14.999998), Vector2(69, -33.000008), Vector2(91, -24), Vector2(86, 20.999998)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pan:rotation")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.8849556, -2.268928, 0.0, 0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_f1ek2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pan:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 16.22847, 23.412449)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pan:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-83, 14.999998)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pan:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.8849556]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tx1dd"]
+_data = {
+&"RESET": SubResource("Animation_f1ek2"),
+&"pan": SubResource("Animation_8erm5")
+}
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_vgqql"]
 radius = 66.37017
 
@@ -126,7 +210,7 @@ radius = 66.37017
 radius = 63.0
 height = 148.0
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("animation", "sprite", "attack_animation", "sprite2", "attack_area", "bun1", "patty", "bun2", "pan")]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("animation", "sprite", "attack_animation", "sprite2", "attack_area", "bun1", "patty", "bun2", "pan", "pan_animation", "money_tracker")]
 script = ExtResource("1_onrkg")
 animation = NodePath("Normal Animations")
 sprite = NodePath("Normal")
@@ -137,6 +221,8 @@ bun1 = NodePath("Bun1")
 patty = NodePath("Patty")
 bun2 = NodePath("Bun2")
 pan = NodePath("Pan")
+pan_animation = NodePath("Pan Animations")
+money_tracker = NodePath("Label")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-3, -6)
@@ -165,11 +251,17 @@ libraries = {
 
 [node name="Pan" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(-75, 10)
-rotation = -0.70685834
-scale = Vector2(2.90625, 2.90625)
-texture = ExtResource("3_vgqql")
-flip_h = true
+position = Vector2(-83, 14.999998)
+rotation = -1.8849556
+scale = Vector2(6.9531245, 6.9531245)
+texture = ExtResource("3_3smsa")
+region_enabled = true
+region_rect = Rect2(0, 0, 16.22847, 23.412449)
+
+[node name="Pan Animations" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_tx1dd")
+}
 
 [node name="Overhead" type="Sprite2D" parent="."]
 position = Vector2(-23, -6)
@@ -201,6 +293,13 @@ texture = ExtResource("7_f1ek2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(-3, -6)
 shape = SubResource("CapsuleShape2D_3smsa")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 390.0
+offset_top = -311.0
+offset_right = 452.0
+offset_bottom = -288.0
+text = "Money: "
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

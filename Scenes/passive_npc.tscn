@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dms5n51bb8pmb"]
 
-[ext_resource type="Script" uid="uid://si2aw6jihs26" path="res://Scenes/passive_npc.gd" id="1_4r0bm"]
+[ext_resource type="Script" uid="uid://si2aw6jihs26" path="res://Scripts/passive_npc.gd" id="1_4r0bm"]
 [ext_resource type="Texture2D" uid="uid://bpfsto07siu5i" path="res://Sprites/icon.svg" id="1_h6oft"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4d3w2"]
@@ -11,6 +11,8 @@ height = 204.0
 radius = 107.200745
 
 [node name="Passive NPC" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 4
 script = ExtResource("1_4r0bm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

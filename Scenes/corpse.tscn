@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cf4t5cv0wjo85"]
+
+[ext_resource type="Texture2D" uid="uid://bpfsto07siu5i" path="res://Sprites/icon.svg" id="1_rst2x"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n68bf"]
+radius = 48.0
+height = 200.0
+
+[node name="corpse" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_n68bf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.5026321, 0.3756585)
+rotation = 1.5707964
+scale = Vector2(0.77108395, 1.4930505)
+texture = ExtResource("1_rst2x")

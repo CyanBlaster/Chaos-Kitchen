@@ -13,6 +13,11 @@ const JUMP_VELOCITY = -600.0
 @export var bun2 : Sprite2D
 
 @export var pan : Sprite2D
+@export var pan_animation : AnimationPlayer
+
+@export var money_tracker : Label
+
+var pan_equip = false
 
 var attack = 0
 var attack_direction = 1
@@ -23,7 +28,7 @@ func _ready() -> void:
 	sprite2.hide()
 	attack_area.disabled = true
 	pan.hide()
-
+	
 func _physics_process(delta: float) -> void:
 	global.positionX = position.x
 	global.positionY = position.y
@@ -43,9 +48,11 @@ func _physics_process(delta: float) -> void:
 		if(direction > 0):
 			sprite.flip_h = false
 			sprite2.flip_h = false
+			pan.flip_h = false
 		else:
 			sprite.flip_h = true
 			sprite2.flip_h = true
+			pan.flip_h = true
 	else:
 		if(is_on_floor()):
 			animation.play("Idle")
@@ -53,6 +60,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _process(delta: float) -> void:
+	money_tracker.text = "Money: " + str(global.money)
+	
 	if(global.bun):
 		bun1.show()
 		bun2.show()
@@ -68,20 +77,22 @@ func _process(delta: float) -> void:
 		attack -= delta
 		if(attack <= 0):
 			attack_area.disabled = true
-	if(Input.is_action_just_pressed("swing")):
+	if(Input.is_action_just_pressed("swing") && pan_equip):
 		attack = 0.5
 		sprite2.show()
 		sprite.hide()
+		pan.show()
+		pan_animation.play("pan")
 		attack_animation.play("Swing")
 		await attack_animation.animation_finished
 		sprite2.hide()
 		sprite.show()
+		pan.hide()
 	
 	if(give && Input.is_action_just_pressed("enter")):
 			global.patty = false
 			global.bun = false
-
-
+			
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if(body.name.begins_with("passive") or body.name.begins_with("Passive")):
 		give = true
@@ -89,14 +100,13 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if(area.name.begins_with("passive") or area.name.begins_with("Passive")):
 		give = true
-		
-
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	if(area.name.begins_with("passive") or area.name.begins_with("Passive")):
 		give = false
+	elif(area.name.begins_with("pan")):
+		pan_equip = true
 	
-
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if(body.name.begins_with("passive") or body.name.begins_with("Passive")):
 		give = false

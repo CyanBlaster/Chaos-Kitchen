@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://buvvhadp55u21"]
 
-[ext_resource type="Script" uid="uid://c7op3rvhgdp65" path="res://Scenes/aggressive_npc.gd" id="1_gvxg6"]
+[ext_resource type="Script" uid="uid://c7op3rvhgdp65" path="res://Scripts/aggressive_npc.gd" id="1_gvxg6"]
 [ext_resource type="Texture2D" uid="uid://bpfsto07siu5i" path="res://Sprites/icon.svg" id="1_vlb5t"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ic7ow"]
