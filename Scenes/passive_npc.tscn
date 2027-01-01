@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://dms5n51bb8pmb"]
+
+[ext_resource type="Script" uid="uid://si2aw6jihs26" path="res://Scenes/passive_npc.gd" id="1_4r0bm"]
+[ext_resource type="Texture2D" uid="uid://bpfsto07siu5i" path="res://Sprites/icon.svg" id="1_h6oft"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4d3w2"]
+radius = 60.0
+height = 204.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o4v5f"]
+radius = 107.200745
+
+[node name="Passive NPC" type="CharacterBody2D"]
+script = ExtResource("1_4r0bm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_4d3w2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3.8146973e-06, -1.25)
+scale = Vector2(0.93749994, 1.5820313)
+texture = ExtResource("1_h6oft")
+
+[node name="passive" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="passive"]
+shape = SubResource("CircleShape2D_o4v5f")
+
+[connection signal="body_entered" from="passive" to="." method="_on_passive_body_entered"]
+[connection signal="body_exited" from="passive" to="." method="_on_passive_body_exited"]
